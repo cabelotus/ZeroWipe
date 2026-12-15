@@ -2,7 +2,7 @@
 
 ZeroWipe is an Android app that clears app caches, overwrites free storage with zeros, and has an option to unlock the bootloader on one specific phone and kernel.
 
-This repository holds app information only. No source code is published here.
+This repository holds app information. The source code is open under AGPL-3.0 at https://github.com/Tripartitus/zero-wipe.
 
 ## What ZeroWipe does
 
