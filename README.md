@@ -24,16 +24,13 @@ The app checks the model and the exact kernel before it lets you start. On any o
 
 The option is in Settings, under "Bootloader unlock (advanced)". It is hidden behind a warning screen. You must type UNLOCK to open it.
 
-The current test build, 4.0, makes a verified backup of the two bootloader files lk_a and lk_b. It only reads them. It does not patch or write them. Later builds add the patch and write steps.
+The bootloader option is being built step by step. The current build makes a verified backup of the two bootloader files lk_a and lk_b. It only reads them. It does not patch or write them. Later builds add the patch and write steps.
 
 Warning: a wrong bootloader write can stop the phone from booting. A failed write may not be repairable at home. Do not use this option unless you accept that risk.
 
-## Downloads
+## Download
 
-Test builds are published on the releases page:
-https://github.com/Tripartitus/zero-wipe-releases
-
-Each build is attached with its file size and SHA-256.
+A final signed APK will be released on this page when it is ready.
 
 ## Support
 
