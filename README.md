@@ -14,9 +14,9 @@ Credit: Cabelotus.
 - Offers extra clean-up tools in Settings, including app controls, a reversible debloater, TRIM, an app freezer, per-app internet block, Private DNS presets, APK backup and a Wi-Fi device scan.
 - Scans apps and links for phishing and scam sites with free threat lists.
 
-## System-wide ad blocker (new in 6.18)
+## System-wide ad blocker (6.18)
 
-ZeroWipe now has a real system-wide ad blocker in **Tools → System-wide ad blocker**.
+ZeroWipe has a real system-wide ad blocker in **Tools → System-wide ad blocker**.
 
 - One clear on/off switch, a status line, and a count of requests blocked today.
 - Works with normal permissions. Without root it uses Android's local VPN feature to run a small DNS filter on the phone for every app. It does not send your DNS traffic to any third-party server and does not break Wi-Fi or mobile data. If Private DNS is set to a custom hostname, set it to Automatic while the VPN is on; a custom Private DNS server can bypass the VPN filter.
@@ -33,6 +33,18 @@ ZeroWipe now has a real system-wide ad blocker in **Tools → System-wide ad blo
 The ad blocker works by blocking ad and tracker domains. That removes most ads in browsers, many ads in apps, and Xiaomi / HyperOS / MIUI system ads.
 
 **It cannot block YouTube ads or Spotify ads.** YouTube and Spotify serve their ads from the same servers as their content, so DNS blocking usually cannot remove those ads without breaking the app. ZeroWipe does not claim to block YouTube or Spotify ads.
+
+## Locked root safety update (new in 6.19)
+
+ZeroWipe 6.19 makes the Locked root (experimental) page safer. **All partition writes stay on hold in 6.19.** Nothing is written to the phone by this update.
+
+- The battery check now needs **both** at least 50% charge **and** a connected charger. ZeroWipe reads the battery and device state again right before every write, not only when the page opens.
+- Every write action needs a typed phrase and a ticked warning box. Stage 1 and Restore need `WRITE LK`. Stage 2 needs `WRITE INIT_BOOT`. The confirm button stays off until both are done.
+- ZeroWipe saves a pending write record before a write. A new read-only **Check LK state** button reports **pending**, **done** or **unknown** in plain words.
+- **Check Stage 2 root** now needs a new boot ID since the Stage 2 write. It reads the full active `lk` and `init_boot` again and fails clearly if either does not match the written image.
+- Stage 2 checks the stock `init_boot` with Magisk, checks the new image hash, checks the partition size, and clears its temporary patch folder before each patch. The Stage 2 button compares the saved baseline with a fresh read.
+- The bundled, unmodified Magisk v31.1 app is now included in the public source tree with its licence and source offer.
+- Copying to the other slot stays out of scope and is marked deferred.
 
 ## Temporary root and phone support
 
